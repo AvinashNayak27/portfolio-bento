@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --border: 240 5.9% 90%;
+    --primary: 240 5.9% 10%;
+    --primary-foreground: 0 0% 98%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+  }
+
+  .dark {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 7%;
+    --card-foreground: 0 0% 98%;
+    --border: 240 3.7% 15.9%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 240 5.9% 10%;
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .bento-card {
+    @apply rounded-xl border border-border bg-card p-6 transition-all duration-300 hover:shadow-lg hover:scale-[1.02];
+  }
+  
+  .bento-card-sm {
+    @apply col-span-1 row-span-1;
+  }
+  
+  .bento-card-md {
+    @apply col-span-1 md:col-span-2 row-span-1;
+  }
+  
+  .bento-card-lg {
+    @apply col-span-1 md:col-span-2 row-span-2;
+  }
+  
+  .bento-card-xl {
+    @apply col-span-1 md:col-span-3 row-span-1;
+  }
+}
