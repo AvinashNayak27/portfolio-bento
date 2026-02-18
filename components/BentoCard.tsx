@@ -1,51 +1,46 @@
 'use client'
 
-import React from 'react'
 import { motion } from 'framer-motion'
-import { cn } from '@/lib/utils'
+import { ReactNode } from 'react'
+import { LucideIcon } from 'lucide-react'
+import clsx from 'clsx'
 
 interface BentoCardProps {
-  children: React.ReactNode
+  children: ReactNode
   className?: string
+  icon?: LucideIcon
   title?: string
-  icon?: React.ReactNode
   gradient?: boolean
 }
 
-export default function BentoCard({
-  children,
-  className,
+export default function BentoCard({ 
+  children, 
+  className, 
+  icon: Icon,
   title,
-  icon,
-  gradient = false,
+  gradient = false 
 }: BentoCardProps) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
-      whileHover={{ scale: 1.02 }}
-      className={cn(
-        'bento-card group cursor-default',
-        gradient && 'bg-gradient-to-br from-primary/10 to-accent/10',
+      whileHover={{ y: -5, transition: { duration: 0.2 } }}
+      className={clsx(
+        'relative overflow-hidden rounded-2xl border border-border p-6',
+        'bg-card backdrop-blur-sm',
+        'hover:shadow-xl hover:shadow-primary/10 transition-all duration-300',
+        gradient && 'bg-gradient-to-br from-primary/10 via-card to-card',
         className
       )}
     >
-      {(title || icon) && (
+      {title && (
         <div className="flex items-center gap-3 mb-4">
-          {icon && (
-            <div className="text-primary group-hover:scale-110 transition-transform">
-              {icon}
-            </div>
-          )}
-          {title && (
-            <h3 className="text-xl font-semibold text-card-foreground">
-              {title}
-            </h3>
-          )}
+          {Icon && <Icon className="w-6 h-6 text-primary" />}
+          <h2 className="text-xl md:text-2xl font-bold text-foreground">{title}</h2>
         </div>
       )}
-      <div className="text-card-foreground">{children}</div>
+      {children}
     </motion.div>
   )
 }
