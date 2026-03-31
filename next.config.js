@@ -2,10 +2,7 @@
 const nextConfig = {
   reactStrictMode: true,
   images: {
-    domains: ['images.unsplash.com', 'github.com'],
-  },
-  experimental: {
-    optimizeCss: true,
+    domains: ['images.unsplash.com', 'github.com', 'avatars.githubusercontent.com'],
   },
 }
 

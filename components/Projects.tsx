@@ -24,7 +24,9 @@ export default function Projects() {
     fetch('https://api.github.com/users/AvinashNayak27/repos?sort=updated&per_page=6')
       .then(res => res.json())
       .then(data => {
-        setRepos(data)
+        if (Array.isArray(data)) {
+          setRepos(data)
+        }
         setLoading(false)
       })
       .catch(() => setLoading(false))
